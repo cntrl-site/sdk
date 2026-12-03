@@ -1,5 +1,5 @@
 import { z, ZodType } from 'zod';
-import { HeadingTag, Hyphens, RichTextBlock, TextAlign, TextTransform, VerticalAlign } from '../../types/article/RichText';
+import { BeautifyMode, HeadingTag, Hyphens, RichTextBlock, TextAlign, TextTransform, VerticalAlign } from '../../types/article/RichText';
 import { ItemBaseSchema } from './ItemBase.schema';
 import { ArticleItemType } from '../../types/article/ArticleItemType';
 import { RichTextStateParamsSchema } from './ItemState.schema';
@@ -72,6 +72,7 @@ export const RichTextItemSchema = ItemBaseSchema.extend({
       columnWidth: z.number().optional(),
       columnGutter: z.number().optional(),
       hyphens: z.nativeEnum(Hyphens).optional(),
+      beautify: z.nativeEnum(BeautifyMode).optional(),
       isDraggable: z.boolean().optional(),
       blendMode: z.string().optional()
     })

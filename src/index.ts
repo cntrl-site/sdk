@@ -8,7 +8,7 @@ export { Rect } from './Rect/Rect';
 
 // enums
 export { SectionHeightMode } from './types/article/Section';
-export { HeadingTag, Hyphens, TextAlign, TextDecoration, TextTransform, VerticalAlign } from './types/article/RichText';
+export { BeautifyMode, HeadingTag, Hyphens, TextAlign, TextDecoration, TextTransform, VerticalAlign } from './types/article/RichText';
 export { ArticleItemType } from './types/article/ArticleItemType';
 export { StructuredBlockType } from './types/article/StructuredBlockType';
 export { TABLE_KINDS, TABLE_SIZINGS } from './types/article/StructuredBlock';

@@ -58,3 +58,10 @@ export enum Hyphens {
   None = 'none',
   Auto = 'auto'
 }
+
+export enum BeautifyMode {
+  None = 'none',
+  All = 'all',
+  Orthography = 'orthography',
+  Typography = 'typography'
+}
