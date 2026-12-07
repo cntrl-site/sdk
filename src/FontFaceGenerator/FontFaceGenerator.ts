@@ -1,16 +1,16 @@
-import { CustomFont } from '../types/project/Fonts';
+import { CustomFont, CustomFontFile, FontFileTypes } from '../types/project/Fonts';
 
-const FILE_TYPES_MAP: Record<string, string> = {
-  ttf: 'truetype',
-  otf: 'opentype'
+type SrcFontFileType = Exclude<FontFileTypes, FontFileTypes.EOT>;
+
+const SRC_FILE_TYPES: Record<SrcFontFileType, { format: string; priority: number }> = {
+  [FontFileTypes.WOFF2]: { format: 'woff2', priority: 0 },
+  [FontFileTypes.WOFF]: { format: 'woff', priority: 1 },
+  [FontFileTypes.OTF]: { format: 'opentype', priority: 2 },
+  [FontFileTypes.TTF]: { format: 'truetype', priority: 3 }
 };
 
-const FILE_TYPES_PRIORITY: string[] = ['woff2', 'woff', 'otf', 'ttf'];
-
-const getFileTypePriority = (type: string): number => {
-  const index = FILE_TYPES_PRIORITY.indexOf(type);
-  return index === -1 ? FILE_TYPES_PRIORITY.length : index;
-};
+const isSrcFile = (file: CustomFontFile): file is CustomFontFile & { type: SrcFontFileType } =>
+  file.type !== FontFileTypes.EOT;
 
 export class FontFaceGenerator {
   constructor(
@@ -19,11 +19,11 @@ export class FontFaceGenerator {
 
   generate(): string {
     return this.fonts.map(font => {
-      const eotFile = font.files.find(file => file.type === 'eot');
+      const eotFile = font.files.find(file => file.type === FontFileTypes.EOT);
       const otherFiles = font.files
-        .filter(file => file.type !== 'eot')
-        .sort((a, b) => getFileTypePriority(a.type) - getFileTypePriority(b.type))
-        .map(file => `url('${file.url}') format('${FILE_TYPES_MAP[file.type] || file.type}')`);
+        .filter(isSrcFile)
+        .sort((a, b) => SRC_FILE_TYPES[a.type].priority - SRC_FILE_TYPES[b.type].priority)
+        .map(file => `url('${file.url}') format('${SRC_FILE_TYPES[file.type].format}')`);
       return `
 @font-face {
   font-family: "${font.name}";
