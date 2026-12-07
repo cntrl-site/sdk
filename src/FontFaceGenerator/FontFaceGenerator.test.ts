@@ -54,4 +54,20 @@ describe('FontFaceGenerator', () => {
   src: url('link/to/font.woff') format('woff'), url('link/to/font.ttf') format('truetype');
 }`)
   });
+
+  it('lists woff2, woff, otf, ttf in that order regardless of stored order', () => {
+    const files = [
+      { type: FontFileTypes.TTF, url: 'link/to/font.ttf' },
+      { type: FontFileTypes.WOFF, url: 'link/to/font.woff' },
+      { type: FontFileTypes.OTF, url: 'link/to/font.otf' },
+      { type: FontFileTypes.WOFF2, url: 'link/to/font.woff2' },
+      { type: FontFileTypes.EOT, url: 'link/to/font.eot' }
+    ];
+    const fonts: CustomFont[] = [{ name: 'Goudy Bookletter 1911', weight: 400, style: 'normal', files }];
+    const generator = new FontFaceGenerator(fonts);
+    expect(generator.generate()).toContain(
+      "src: url('link/to/font.woff2') format('woff2'), url('link/to/font.woff') format('woff'), url('link/to/font.otf') format('opentype'), url('link/to/font.ttf') format('truetype');"
+    );
+    expect(files.map(file => file.type)).toEqual(['ttf', 'woff', 'otf', 'woff2', 'eot']);
+  });
 });
