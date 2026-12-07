@@ -215,6 +215,16 @@ describe('StructuredBlockSchema', () => {
     expect(StructuredBlockSchema.parse(gallery).layoutParams.desktop).not.toHaveProperty('lightbox');
   });
 
+  it('keeps the corner radius of a gallery\'s images on a layout', () => {
+    const round = { ...gallery, layoutParams: { desktop: { ...gallery.layoutParams.desktop, radius: 0.01 } } };
+    expect(StructuredBlockSchema.parse(round)).toEqual(round);
+  });
+
+  it('keeps how a block comes into view on scroll', () => {
+    const animated = { ...richText, area: { desktop: { ...onGrid(1).desktop, animation: { fade: true, slide: false } } } };
+    expect(StructuredBlockSchema.parse(animated)).toEqual(animated);
+  });
+
   it('reads a gallery served by an older API, with urls and one alt text, as images that each carry it', () => {
     const older = { ...gallery, commonParams: { urls: ['https://cdn.cntrl.site/a.jpg', ''], altText: 'Two views', caption: 'Seen' } };
     expect(StructuredBlockSchema.parse(older).commonParams).toEqual({

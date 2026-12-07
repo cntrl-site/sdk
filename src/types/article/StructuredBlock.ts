@@ -5,6 +5,12 @@ import { ComponentLayoutParams, RichTextLayoutParams, VimeoEmbedCommonParams, Vi
 
 type LayoutIdentifier = string;
 
+/** How a block comes into view as the page scrolls down to it: fading in, sliding up into place, or both, with fixed timings. */
+export interface StructuredBlockAnimation {
+  fade: boolean;
+  slide: boolean;
+}
+
 export interface StructuredBlockArea {
   width?: number;
   height?: number;
@@ -21,6 +27,8 @@ export interface StructuredBlockArea {
   /** The space inside a block drawn on the content grid, above and below what it shows. */
   innerPaddingTop?: number;
   innerPaddingBottom?: number;
+  /** Set on the layouts where the block animates as the page scrolls to it. */
+  animation?: StructuredBlockAnimation;
 }
 
 /** How a block's text is set on a layout, resolved from what it was drawn with in the editor: the type a rich text item carries. */
@@ -130,6 +138,8 @@ export interface StructuredBlockImageLayoutParams {
   captionStyles?: StructuredBlockCaptionStyles;
   /** Set on the layouts where a gallery's images open full screen when clicked. */
   lightbox?: boolean;
+  /** The images' corner radius, a share of the layout width; absent, square. */
+  radius?: number;
 }
 
 /** A section header's key image: the url is empty until an image is uploaded. */

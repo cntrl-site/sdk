@@ -31,7 +31,8 @@ export const StructuredBlockAreaSchema = z.object({
   horizontalOffset: z.number().optional(),
   left: z.number().optional(),
   innerPaddingTop: z.number().nonnegative().optional(),
-  innerPaddingBottom: z.number().nonnegative().optional()
+  innerPaddingBottom: z.number().nonnegative().optional(),
+  animation: z.object({ fade: z.boolean(), slide: z.boolean() }).optional()
 });
 
 export const StructuredBlockTextStylesSchema = TextStylesSchema;
@@ -170,7 +171,8 @@ const StructuredBlockCaptionStylesSchema = StructuredBlockTextStylesSchema.exten
 export const StructuredBlockImageLayoutParamsSchema = z.object({
   opacity: z.number().nonnegative(),
   captionStyles: StructuredBlockCaptionStylesSchema.optional(),
-  lightbox: z.boolean().optional()
+  lightbox: z.boolean().optional(),
+  radius: z.number().nonnegative().optional()
 });
 
 export const StructuredBlockVideoLayoutParamsSchema = z.object({
