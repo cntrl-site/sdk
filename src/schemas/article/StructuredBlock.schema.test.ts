@@ -209,6 +209,15 @@ describe('StructuredBlockSchema', () => {
     expect(StructuredBlockSchema.parse({ ...quote, commonParams: { ...quote.commonParams, heading: 'h1' } }).commonParams).not.toHaveProperty('heading');
   });
 
+  it('keeps how a text\'s or a quote\'s lines are cleaned up on a layout, and refuses a mode it does not know', () => {
+    for (const served of [richText, quote]) {
+      const fitted = { ...served, layoutParams: { desktop: { ...served.layoutParams.desktop, beautify: 'typography' } } };
+      expect(StructuredBlockSchema.parse(fitted)).toEqual(fitted);
+      const unknown = { ...served, layoutParams: { desktop: { ...served.layoutParams.desktop, beautify: 'pretty' } } };
+      expect(StructuredBlockSchema.safeParse(unknown).success).toBe(false);
+    }
+  });
+
   it('keeps whether an image\'s caption is switched on', () => {
     const switchedOff = { ...gallery, commonParams: { ...gallery.commonParams, showCaption: false } };
     expect(StructuredBlockSchema.parse(switchedOff)).toEqual(switchedOff);

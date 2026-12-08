@@ -1,11 +1,10 @@
-import { HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
+import { BeautifyMode, HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
 import { ItemState } from './ItemState';
 import { StructuredBlockType } from './StructuredBlockType';
 import { ComponentLayoutParams, RichTextLayoutParams, VimeoEmbedCommonParams, VimeoEmbedLayoutParams, YoutubeEmbedCommonParams, YoutubeEmbedLayoutParams } from './Params.type';
 
 type LayoutIdentifier = string;
 
-/** How a block comes into view as the page scrolls down to it: fading in, sliding up into place, or both, with fixed timings. */
 export interface StructuredBlockAnimation {
   fade: boolean;
   slide: boolean;
@@ -67,6 +66,7 @@ export interface StructuredBlockRichTextLayoutParams extends StructuredBlockText
   columns?: number;
   columnGap?: number;
   hyphens?: Hyphens;
+  beautify?: BeautifyMode;
 }
 
 export interface StructuredBlockQuoteCommonParams extends StructuredBlockTextCommonParams {

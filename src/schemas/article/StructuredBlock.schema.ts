@@ -9,7 +9,7 @@ import {
   TABLE_SIZINGS
 } from '../../types/article/StructuredBlock';
 import { StructuredBlockType } from '../../types/article/StructuredBlockType';
-import { HeadingTag, Hyphens } from '../../types/article/RichText';
+import { BeautifyMode, HeadingTag, Hyphens } from '../../types/article/RichText';
 import {
   CodeBlockStateParamsSchema,
   ComponentBlockStateParamsSchema,
@@ -130,7 +130,8 @@ export const StructuredBlockRichTextLayoutParamsSchema = StructuredBlockTextStyl
   rangeStyles: z.array(RichTextStyleSchema),
   columns: z.number().int().positive().optional(),
   columnGap: z.number().nonnegative().optional(),
-  hyphens: z.nativeEnum(Hyphens).optional()
+  hyphens: z.nativeEnum(Hyphens).optional(),
+  beautify: z.nativeEnum(BeautifyMode).optional()
 });
 
 const StructuredBlockTableColumnSchema = z.object({
