@@ -170,6 +170,11 @@ describe('StructuredBlockSchema', () => {
     expect(SectionSchema.parse(served)).toEqual(served);
   });
 
+  it('keeps a section\'s z-index on each layout', () => {
+    const served = section([richText], { zIndex: { desktop: 2, mobile: 1 } });
+    expect(SectionSchema.parse(served)).toEqual(served);
+  });
+
   it('keeps a header\'s image staying put on the screen, and refuses a value it does not know', () => {
     const sticky = { ...header, layoutParams: { desktop: { ...header.layoutParams.desktop, stickyImage: true } } };
     const served = section([headerImage], { header: sticky });
