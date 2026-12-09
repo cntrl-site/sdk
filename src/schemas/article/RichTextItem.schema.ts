@@ -73,6 +73,7 @@ export const RichTextItemSchema = ItemBaseSchema.extend({
       columnGutter: z.number().optional(),
       hyphens: z.nativeEnum(Hyphens).optional(),
       beautify: z.nativeEnum(BeautifyMode).optional(),
+      hyphenate: z.boolean().optional(),
       isDraggable: z.boolean().optional(),
       blendMode: z.string().optional()
     })

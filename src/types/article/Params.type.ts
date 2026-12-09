@@ -156,6 +156,8 @@ export interface RichTextLayoutParams {
   columnGutter?: number;
   hyphens?: Hyphens;
   beautify?: BeautifyMode;
+  /** Whether words are hyphenated; absent where it never was set, which follows the clean up's typography. */
+  hyphenate?: boolean;
   isDraggable?: boolean;
   blendMode?: string;
 }
