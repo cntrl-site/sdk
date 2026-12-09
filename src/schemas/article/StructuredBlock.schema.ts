@@ -21,6 +21,7 @@ import {
   VideoEmbedBlockStateParamsSchema
 } from './ItemState.schema';
 import { ComponentItemLayoutParamsSchema, VimeoEmbedLayoutParamsSchema, YoutubeEmbedLayoutParamsSchema } from './ElementLayoutParams.schema';
+import { Link } from './ItemBase.schema';
 
 export const StructuredBlockAreaSchema = z.object({
   width: z.number().nonnegative().optional(),
@@ -200,6 +201,7 @@ export const StructuredBlockHeaderLayoutParamsSchema = z.object({
 const StructuredBlockBaseSchema = z.object({
   id: z.string().min(1),
   label: z.string().optional().nullable(),
+  link: Link.optional(),
   area: z.record(StructuredBlockAreaSchema),
   hidden: z.record(z.boolean()).optional()
 });

@@ -1,7 +1,7 @@
 import { BeautifyMode, HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
 import { ItemState } from './ItemState';
 import { StructuredBlockType } from './StructuredBlockType';
-import { ComponentLayoutParams, RichTextLayoutParams, VimeoEmbedCommonParams, VimeoEmbedLayoutParams, YoutubeEmbedCommonParams, YoutubeEmbedLayoutParams } from './Params.type';
+import { ComponentLayoutParams, Link, RichTextLayoutParams, VimeoEmbedCommonParams, VimeoEmbedLayoutParams, YoutubeEmbedCommonParams, YoutubeEmbedLayoutParams } from './Params.type';
 
 type LayoutIdentifier = string;
 
@@ -319,6 +319,8 @@ export interface StructuredBlock<T extends StructuredBlockType> {
   id: string;
   type: T;
   label?: string | null;
+  /** Where the block leads when clicked: for now only a component that takes a link, a button, has one. */
+  link?: Link;
   area: Record<LayoutIdentifier, StructuredBlockArea>;
   layoutParams: Record<LayoutIdentifier, StructuredBlockLayoutParamsMap[T]>;
   commonParams: StructuredBlockCommonParamsMap[T];
