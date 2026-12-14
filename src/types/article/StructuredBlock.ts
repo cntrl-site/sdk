@@ -67,6 +67,7 @@ export interface StructuredBlockRichTextLayoutParams extends StructuredBlockText
   columnGap?: number;
   hyphens?: Hyphens;
   beautify?: BeautifyMode;
+  hyphenate?: boolean;
 }
 
 export interface StructuredBlockQuoteCommonParams extends StructuredBlockTextCommonParams {

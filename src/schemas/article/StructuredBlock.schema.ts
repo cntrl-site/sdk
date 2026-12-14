@@ -132,7 +132,8 @@ export const StructuredBlockRichTextLayoutParamsSchema = StructuredBlockTextStyl
   columns: z.number().int().positive().optional(),
   columnGap: z.number().nonnegative().optional(),
   hyphens: z.nativeEnum(Hyphens).optional(),
-  beautify: z.nativeEnum(BeautifyMode).optional()
+  beautify: z.nativeEnum(BeautifyMode).optional(),
+  hyphenate: z.boolean().optional()
 });
 
 const StructuredBlockTableColumnSchema = z.object({

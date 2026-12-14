@@ -156,6 +156,7 @@ export interface RichTextLayoutParams {
   columnGutter?: number;
   hyphens?: Hyphens;
   beautify?: BeautifyMode;
+  hyphenate?: boolean;
   isDraggable?: boolean;
   blendMode?: string;
 }
