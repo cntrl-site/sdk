@@ -29,6 +29,7 @@ export const ProjectSchema = z.object({
       enabled: z.boolean()
     }).optional(),
     id: z.string().min(1),
+    lang: z.string().min(1).optional(),
     isPublished: z.boolean().optional(),
     isAuthProtected: z.boolean().optional(),
     lastModified: z.string().optional()

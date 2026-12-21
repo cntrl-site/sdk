@@ -25,6 +25,7 @@ export const projectMock: Project = {
     title: 'Page',
     articleId: 'articleId',
     slug: '/',
+    lang: 'de',
     meta: {
       opengraphThumbnail: 'page thumbnail',
       title: 'page title',

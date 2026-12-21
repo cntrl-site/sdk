@@ -48,6 +48,7 @@ describe('Client', () => {
     const pageData = await client.getPageData('/');
     expect(fetchCalledTimes).toBe(3);
     expect(pageData.project).toEqual(projectMock);
+    expect(pageData.project.pages[0].lang).toBe('de');
     expect(pageData.article).toEqual(articleMock);
     expect(pageData.keyframes).toEqual(keyframesMock);
     expect(pageData.fontsVault).toEqual(fontsVaultMock);
