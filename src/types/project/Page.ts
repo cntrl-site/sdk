@@ -12,5 +12,6 @@ export interface Page {
   meta?: PageMeta;
   isPublished?: boolean;
   isAuthProtected?: boolean;
+  bodyColor?: string;
   lastModified?: string;
 }
