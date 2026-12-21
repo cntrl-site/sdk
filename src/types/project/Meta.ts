@@ -1,5 +1,6 @@
 export interface Meta extends GenericMeta {
   favicon?: string;
+  lang?: string;
 }
 
 export interface GenericMeta {
