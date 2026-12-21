@@ -14,7 +14,8 @@ export const ProjectSchema = z.object({
     description: z.string().optional(),
     opengraphThumbnail: z.string().optional(),
     keywords: z.string().optional(),
-    favicon: z.string().optional()
+    favicon: z.string().optional(),
+    lang: z.string().optional()
   }),
   layouts: z.array(LayoutSchema),
   pages: z.array(z.object({
