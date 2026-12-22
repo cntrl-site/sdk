@@ -33,6 +33,7 @@ export const ProjectSchema = z.object({
     lang: z.string().min(1).optional(),
     isPublished: z.boolean().optional(),
     isAuthProtected: z.boolean().optional(),
+    bodyColor: z.string().optional(),
     lastModified: z.string().optional()
   })),
   fonts: z.object({

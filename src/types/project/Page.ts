@@ -13,5 +13,6 @@ export interface Page {
   lang?: string;
   isPublished?: boolean;
   isAuthProtected?: boolean;
+  bodyColor?: string;
   lastModified?: string;
 }
