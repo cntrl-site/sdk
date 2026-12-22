@@ -18,13 +18,15 @@ export const projectMock: Project = {
     title: 'project title',
     opengraphThumbnail: 'project opengraph',
     keywords: 'project keywords',
-    description: 'project description'
+    description: 'project description',
+    lang: 'en'
   },
   pages: [{
     id: 'pageId',
     title: 'Page',
     articleId: 'articleId',
     slug: '/',
+    lang: 'de',
     meta: {
       opengraphThumbnail: 'page thumbnail',
       title: 'page title',
