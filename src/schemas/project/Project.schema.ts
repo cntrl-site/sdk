@@ -14,7 +14,8 @@ export const ProjectSchema = z.object({
     description: z.string().optional(),
     opengraphThumbnail: z.string().optional(),
     keywords: z.string().optional(),
-    favicon: z.string().optional()
+    favicon: z.string().optional(),
+    lang: z.string().optional()
   }),
   layouts: z.array(LayoutSchema),
   pages: z.array(z.object({
@@ -29,8 +30,10 @@ export const ProjectSchema = z.object({
       enabled: z.boolean()
     }).optional(),
     id: z.string().min(1),
+    lang: z.string().min(1).optional(),
     isPublished: z.boolean().optional(),
     isAuthProtected: z.boolean().optional(),
+    bodyColor: z.string().optional(),
     lastModified: z.string().optional()
   })),
   fonts: z.object({

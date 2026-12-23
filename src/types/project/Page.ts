@@ -10,7 +10,9 @@ export interface Page {
   articleId: string;
   slug: string;
   meta?: PageMeta;
+  lang?: string;
   isPublished?: boolean;
   isAuthProtected?: boolean;
+  bodyColor?: string;
   lastModified?: string;
 }

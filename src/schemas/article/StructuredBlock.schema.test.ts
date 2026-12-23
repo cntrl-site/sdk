@@ -170,6 +170,11 @@ describe('StructuredBlockSchema', () => {
     expect(SectionSchema.parse(served)).toEqual(served);
   });
 
+  it('keeps a section\'s z-index on each layout', () => {
+    const served = section([richText], { zIndex: { desktop: 2, mobile: 1 } });
+    expect(SectionSchema.parse(served)).toEqual(served);
+  });
+
   it('keeps a header\'s image staying put on the screen, and refuses a value it does not know', () => {
     const sticky = { ...header, layoutParams: { desktop: { ...header.layoutParams.desktop, stickyImage: true } } };
     const served = section([headerImage], { header: sticky });
@@ -204,6 +209,15 @@ describe('StructuredBlockSchema', () => {
     expect(StructuredBlockSchema.parse({ ...quote, commonParams: { ...quote.commonParams, heading: 'h1' } }).commonParams).not.toHaveProperty('heading');
   });
 
+  it('keeps how a text\'s or a quote\'s lines are cleaned up on a layout, and refuses a mode it does not know', () => {
+    for (const served of [richText, quote]) {
+      const fitted = { ...served, layoutParams: { desktop: { ...served.layoutParams.desktop, beautify: 'typography' } } };
+      expect(StructuredBlockSchema.parse(fitted)).toEqual(fitted);
+      const unknown = { ...served, layoutParams: { desktop: { ...served.layoutParams.desktop, beautify: 'pretty' } } };
+      expect(StructuredBlockSchema.safeParse(unknown).success).toBe(false);
+    }
+  });
+
   it('keeps whether an image\'s caption is switched on', () => {
     const switchedOff = { ...gallery, commonParams: { ...gallery.commonParams, showCaption: false } };
     expect(StructuredBlockSchema.parse(switchedOff)).toEqual(switchedOff);
@@ -213,6 +227,16 @@ describe('StructuredBlockSchema', () => {
     const withLightbox = { ...gallery, layoutParams: { desktop: { ...gallery.layoutParams.desktop, lightbox: true } } };
     expect(StructuredBlockSchema.parse(withLightbox)).toEqual(withLightbox);
     expect(StructuredBlockSchema.parse(gallery).layoutParams.desktop).not.toHaveProperty('lightbox');
+  });
+
+  it('keeps the corner radius of a gallery\'s images on a layout', () => {
+    const round = { ...gallery, layoutParams: { desktop: { ...gallery.layoutParams.desktop, radius: 0.01 } } };
+    expect(StructuredBlockSchema.parse(round)).toEqual(round);
+  });
+
+  it('keeps how a block comes into view on scroll', () => {
+    const animated = { ...richText, area: { desktop: { ...onGrid(1).desktop, animation: { fade: true, slide: false } } } };
+    expect(StructuredBlockSchema.parse(animated)).toEqual(animated);
   });
 
   it('reads a gallery served by an older API, with urls and one alt text, as images that each carry it', () => {

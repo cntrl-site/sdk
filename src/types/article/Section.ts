@@ -51,6 +51,7 @@ type SectionBase = {
   name?: string;
   items: ItemAny[];
   position: Record<string, number>;
+  zIndex?: Record<string, number>;
   minHeight: Record<string, SectionHeight>;
   color: Record<string, string | null>;
   media?: Record<string, SectionMedia>;

@@ -9,7 +9,7 @@ import {
   TABLE_SIZINGS
 } from '../../types/article/StructuredBlock';
 import { StructuredBlockType } from '../../types/article/StructuredBlockType';
-import { HeadingTag, Hyphens } from '../../types/article/RichText';
+import { BeautifyMode, HeadingTag, Hyphens } from '../../types/article/RichText';
 import {
   CodeBlockStateParamsSchema,
   ComponentBlockStateParamsSchema,
@@ -21,6 +21,7 @@ import {
   VideoEmbedBlockStateParamsSchema
 } from './ItemState.schema';
 import { ComponentItemLayoutParamsSchema, VimeoEmbedLayoutParamsSchema, YoutubeEmbedLayoutParamsSchema } from './ElementLayoutParams.schema';
+import { Link } from './ItemBase.schema';
 
 export const StructuredBlockAreaSchema = z.object({
   width: z.number().nonnegative().optional(),
@@ -31,7 +32,8 @@ export const StructuredBlockAreaSchema = z.object({
   horizontalOffset: z.number().optional(),
   left: z.number().optional(),
   innerPaddingTop: z.number().nonnegative().optional(),
-  innerPaddingBottom: z.number().nonnegative().optional()
+  innerPaddingBottom: z.number().nonnegative().optional(),
+  animation: z.object({ fade: z.boolean(), slide: z.boolean() }).optional()
 });
 
 export const StructuredBlockTextStylesSchema = TextStylesSchema;
@@ -129,7 +131,9 @@ export const StructuredBlockRichTextLayoutParamsSchema = StructuredBlockTextStyl
   rangeStyles: z.array(RichTextStyleSchema),
   columns: z.number().int().positive().optional(),
   columnGap: z.number().nonnegative().optional(),
-  hyphens: z.nativeEnum(Hyphens).optional()
+  hyphens: z.nativeEnum(Hyphens).optional(),
+  beautify: z.nativeEnum(BeautifyMode).optional(),
+  hyphenate: z.boolean().optional()
 });
 
 const StructuredBlockTableColumnSchema = z.object({
@@ -170,7 +174,8 @@ const StructuredBlockCaptionStylesSchema = StructuredBlockTextStylesSchema.exten
 export const StructuredBlockImageLayoutParamsSchema = z.object({
   opacity: z.number().nonnegative(),
   captionStyles: StructuredBlockCaptionStylesSchema.optional(),
-  lightbox: z.boolean().optional()
+  lightbox: z.boolean().optional(),
+  radius: z.number().nonnegative().optional()
 });
 
 export const StructuredBlockVideoLayoutParamsSchema = z.object({
@@ -197,6 +202,7 @@ export const StructuredBlockHeaderLayoutParamsSchema = z.object({
 const StructuredBlockBaseSchema = z.object({
   id: z.string().min(1),
   label: z.string().optional().nullable(),
+  link: Link.optional(),
   area: z.record(StructuredBlockAreaSchema),
   hidden: z.record(z.boolean()).optional()
 });

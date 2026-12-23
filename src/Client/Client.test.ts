@@ -48,6 +48,8 @@ describe('Client', () => {
     const pageData = await client.getPageData('/');
     expect(fetchCalledTimes).toBe(3);
     expect(pageData.project).toEqual(projectMock);
+    expect(pageData.project.pages[0].lang).toBe('de');
+    expect(pageData.project.meta.lang).toBe('en');
     expect(pageData.article).toEqual(articleMock);
     expect(pageData.keyframes).toEqual(keyframesMock);
     expect(pageData.fontsVault).toEqual(fontsVaultMock);
@@ -131,6 +133,7 @@ describe('Client', () => {
       description: 'project description',
       favicon: 'project favicon',
       keywords: 'project keywords',
+      lang: 'en',
       opengraphThumbnail: 'project opengraph',
       title: 'project title'
     });

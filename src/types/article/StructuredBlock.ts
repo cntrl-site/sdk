@@ -1,9 +1,14 @@
-import { HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
+import { BeautifyMode, HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
 import { ItemState } from './ItemState';
 import { StructuredBlockType } from './StructuredBlockType';
-import { ComponentLayoutParams, RichTextLayoutParams, VimeoEmbedCommonParams, VimeoEmbedLayoutParams, YoutubeEmbedCommonParams, YoutubeEmbedLayoutParams } from './Params.type';
+import { ComponentLayoutParams, Link, RichTextLayoutParams, VimeoEmbedCommonParams, VimeoEmbedLayoutParams, YoutubeEmbedCommonParams, YoutubeEmbedLayoutParams } from './Params.type';
 
 type LayoutIdentifier = string;
+
+export interface StructuredBlockAnimation {
+  fade: boolean;
+  slide: boolean;
+}
 
 export interface StructuredBlockArea {
   width?: number;
@@ -21,6 +26,8 @@ export interface StructuredBlockArea {
   /** The space inside a block drawn on the content grid, above and below what it shows. */
   innerPaddingTop?: number;
   innerPaddingBottom?: number;
+  /** Set on the layouts where the block animates as the page scrolls to it. */
+  animation?: StructuredBlockAnimation;
 }
 
 /** How a block's text is set on a layout, resolved from what it was drawn with in the editor: the type a rich text item carries. */
@@ -59,6 +66,8 @@ export interface StructuredBlockRichTextLayoutParams extends StructuredBlockText
   columns?: number;
   columnGap?: number;
   hyphens?: Hyphens;
+  beautify?: BeautifyMode;
+  hyphenate?: boolean;
 }
 
 export interface StructuredBlockQuoteCommonParams extends StructuredBlockTextCommonParams {
@@ -130,6 +139,8 @@ export interface StructuredBlockImageLayoutParams {
   captionStyles?: StructuredBlockCaptionStyles;
   /** Set on the layouts where a gallery's images open full screen when clicked. */
   lightbox?: boolean;
+  /** The images' corner radius, a share of the layout width; absent, square. */
+  radius?: number;
 }
 
 /** A section header's key image: the url is empty until an image is uploaded. */
@@ -309,6 +320,8 @@ export interface StructuredBlock<T extends StructuredBlockType> {
   id: string;
   type: T;
   label?: string | null;
+  /** Where the block leads when clicked: for now only a component that takes a link, a button, has one. */
+  link?: Link;
   area: Record<LayoutIdentifier, StructuredBlockArea>;
   layoutParams: Record<LayoutIdentifier, StructuredBlockLayoutParamsMap[T]>;
   commonParams: StructuredBlockCommonParamsMap[T];

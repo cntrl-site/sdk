@@ -1,9 +1,16 @@
-import { CustomFont } from '../types/project/Fonts';
+import { CustomFont, CustomFontFile, FontFileTypes } from '../types/project/Fonts';
 
-const FILE_TYPES_MAP: Record<string, string> = {
-  ttf: 'truetype',
-  otf: 'opentype'
+type SrcFontFileType = Exclude<FontFileTypes, FontFileTypes.EOT>;
+
+const SRC_FILE_TYPES: Record<SrcFontFileType, { format: string; priority: number }> = {
+  [FontFileTypes.WOFF2]: { format: 'woff2', priority: 0 },
+  [FontFileTypes.WOFF]: { format: 'woff', priority: 1 },
+  [FontFileTypes.OTF]: { format: 'opentype', priority: 2 },
+  [FontFileTypes.TTF]: { format: 'truetype', priority: 3 }
 };
+
+const isSrcFile = (file: CustomFontFile): file is CustomFontFile & { type: SrcFontFileType } =>
+  file.type !== FontFileTypes.EOT;
 
 const WEIGHT_AXIS = 'wght';
 
@@ -18,10 +25,11 @@ export class FontFaceGenerator {
 
   generate(): string {
     return this.fonts.map(font => {
-      const eotFile = font.files.find(file => file.type === 'eot');
+      const eotFile = font.files.find(file => file.type === FontFileTypes.EOT);
       const otherFiles = font.files
-        .filter(file => file.type !== 'eot')
-        .map(file => `url('${file.url}') format('${FILE_TYPES_MAP[file.type] || file.type}')`);
+        .filter(isSrcFile)
+        .sort((a, b) => SRC_FILE_TYPES[a.type].priority - SRC_FILE_TYPES[b.type].priority)
+        .map(file => `url('${file.url}') format('${SRC_FILE_TYPES[file.type].format}')`);
       const weight = font.weightRange ? font.weightRange.join(' ') : font.weight;
       return `
 @font-face {

@@ -57,6 +57,7 @@ const SectionBaseSchema = z.object({
   name: z.string().optional(),
   items: z.array(ItemSchema),
   position: z.record(z.number()),
+  zIndex: z.record(z.number()).optional(),
   color: z.record(z.nullable(z.string())),
   hidden: z.record(z.boolean()),
   minHeight: z.record(SectionHeightSchema),

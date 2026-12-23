@@ -1,6 +1,6 @@
 import { FXControlAny } from './FX';
 import { AreaAnchor } from './ItemArea';
-import { HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
+import { BeautifyMode, HeadingTag, Hyphens, RichTextBlock, RichTextStyle, TextAlign, TextTransform, VerticalAlign } from './RichText';
 
 interface CommonParamsBase {
   pointerEvents?: 'never' | 'when_visible' | 'always';
@@ -156,6 +156,8 @@ export interface RichTextLayoutParams {
   columnWidth?: number;
   columnGutter?: number;
   hyphens?: Hyphens;
+  beautify?: BeautifyMode;
+  hyphenate?: boolean;
   isDraggable?: boolean;
   blendMode?: string;
 }
